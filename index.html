@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Etsy Photo Alt Text Generator – Boost Your Listing SEO</title>
+    <meta name="description" content="Generate SEO-optimized alt text for your Etsy photos instantly. Pure frontend tool with preview, bulk copy, and one-click export for sellers.">
+    <meta name="keywords" content="etsy image alt text, etsy listing seo, shopify csv bulk editor, amazon fba profit calculator, csv to shopify import, etsy sellers, shopify sellers, amazon sellers, csv/json tools, developer tools">
+    <meta name="author" content="AltText Pro">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Etsy Photo Alt Text Generator for Sellers">
+    <meta property="og:description" content="Generate SEO alt text for your Etsy photos. Fast, free, and mobile-friendly.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Etsy Photo Alt Text Generator">
+    <meta name="twitter:description" content="Generate SEO alt text for your Etsy photos. Fast, free, and mobile-friendly.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: #f8f6f2;
+            color: #1e1e1e;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+            padding: 1.8rem 1.5rem 2rem;
+            margin: 1rem 0;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1e1e1e;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #5f5f5f;
+            background: #f0ede8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            margin-left: 0.3rem;
+        }
+        .subhead {
+            color: #3a3a3a;
+            margin: 0.3rem 0 1.5rem 0;
+            font-size: 1rem;
+            border-left: 4px solid #d4a373;
+            padding-left: 1rem;
+        }
+        .tool-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        @media (min-width: 700px) {
+            .tool-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+        .card {
+            background: #fcfaf7;
+            border-radius: 20px;
+            padding: 1.5rem 1.2rem;
+            border: 1px solid #ece8e1;
+        }
+        .card h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .preview-box {
+            background: #f3f0eb;
+            border-radius: 16px;
+            padding: 0.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #ccc;
+        }
+        .preview-box img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .preview-placeholder {
+            color: #7a7a7a;
+            font-size: 0.9rem;
+        }
+        .input-group {
+            margin: 0.8rem 0;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            color: #2c2c2c;
+        }
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #d6d0c8;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.15s;
+        }
+        .input-group textarea {
+            border-radius: 16px;
+            resize: vertical;
+            min-height: 70px;
+        }
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            outline: none;
+            border-color: #b5876a;
+            box-shadow: 0 0 0 3px rgba(181,135,106,0.15);
+        }
+        .btn {
+            background: #1e1e1e;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.3rem;
+        }
+        .btn:hover {
+            background: #3a3a3a;
+            transform: scale(0.98);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #1e1e1e;
+            color: #1e1e1e;
+        }
+        .btn-outline:hover {
+            background: #f0ede8;
+        }
+        .alt-output {
+            background: #f3f0eb;
+            border-radius: 16px;
+            padding: 1rem;
+            margin: 1rem 0 0.5rem;
+            font-size: 0.95rem;
+            word-break: break-word;
+            border: 1px solid #e3ddd5;
+            min-height: 60px;
+        }
+        .copy-feedback {
+            font-size: 0.8rem;
+            color: #2e7d32;
+            margin-left: 0.5rem;
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+        }
+        .ad-placeholder {
+            background: #f0ede8;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin: 1.8rem 0 0.8rem;
+            text-align: center;
+            border: 1px solid #e3ddd5;
+            font-size: 0.9rem;
+            color: #4a4a4a;
+        }
+        .ad-placeholder span {
+            font-weight: 600;
+            color: #1e1e1e;
+        }
+        .affiliate-section {
+            background: #fcfaf7;
+            border-radius: 20px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.5rem 0 0.5rem;
+            border: 1px solid #ece8e1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .affiliate-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .affiliate-section p {
+            font-size: 0.9rem;
+            color: #3a3a3a;
+        }
+        .affiliate-links a {
+            display: inline-block;
+            background: #1e1e1e;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+        }
+        .affiliate-links a:hover {
+            background: #3a3a3a;
+        }
+        .privacy-note {
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #6b6b6b;
+            text-align: center;
+            border-top: 1px solid #e3ddd5;
+            padding-top: 1.2rem;
+        }
+        .footer-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 1rem;
+            justify-content: center;
+            margin: 0.5rem 0;
+            font-size: 0.8rem;
+        }
+        .footer-tools a {
+            color: #5f5f5f;
+            text-decoration: none;
+            border-bottom: 1px dotted #bbb;
+        }
+        .footer-tools a:hover {
+            color: #1e1e1e;
+        }
+        .sample-badge {
+            background: #d4a373;
+            color: white;
+            padding: 0.15rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .inline-icon {
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 1.2rem 1rem; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                📸 Etsy Alt Text Generator
+                <small>SEO · one-click</small>
+            </h1>
+            <div class="subhead">
+                Write alt text that sells. Boost your Etsy listing visibility with keyword-rich image descriptions.
+            </div>
+        </header>
+
+        <div class="tool-grid">
+            <!-- LEFT: Image preview + inputs -->
+            <div class="card">
+                <h2><span class="inline-icon">🖼️</span> Photo Preview</h2>
+                <div class="preview-box" id="previewBox">
+                    <div class="preview-placeholder" id="placeholderText">Your image preview appears here</div>
+                    <img id="previewImage" src="" alt="Preview of selected product photo" style="display:none;">
+                </div>
+                <div class="input-group">
+                    <label for="imageUpload">Upload product photo (optional)</label>
+                    <input type="file" id="imageUpload" accept="image/*">
+                </div>
+                <div class="input-group">
+                    <label for="productName">Product name *</label>
+                    <input type="text" id="productName" placeholder="e.g. Handmade Wool Beanie" value="Cozy Knit Beanie">
+                </div>
+                <div class="input-group">
+                    <label for="productDesc">Short description / keywords</label>
+                    <textarea id="productDesc" rows="2" placeholder="e.g. unisex, winter hat, organic wool, gift">unisex, winter hat, organic wool, gift for him</textarea>
+                </div>
+                <div class="input-group">
+                    <label for="styleSelect">Alt text style</label>
+                    <select id="styleSelect">
+                        <option value="descriptive">Descriptive (SEO friendly)</option>
+                        <option value="short">Short & punchy</option>
+                        <option value="long">Long-tail keyword rich</option>
+                    </select>
+                </div>
+                <button class="btn" id="generateBtn">✨ Generate Alt Text</button>
+            </div>
+
+            <!-- RIGHT: Output + copy -->
+            <div class="card">
+                <h2><span class="inline-icon">✍️</span> Generated Alt Text</h2>
+                <div class="alt-output" id="altOutput">Click "Generate Alt Text" to create your SEO alt text.</div>
+                <div class="flex-row">
+                    <button class="btn btn-outline" id="copyBtn">📋 Copy to clipboard</button>
+                    <span id="copyFeedback" class="copy-feedback"></span>
+                </div>
+                <div style="margin-top: 1.2rem; font-size:0.9rem; color:#3a3a3a;">
+                    <strong>💡 Tip:</strong> Use primary keywords naturally. Alt text helps Etsy search and accessibility.
+                </div>
+                <div style="margin-top: 0.8rem; background:#f3f0eb; border-radius:12px; padding:0.6rem 1rem; font-size:0.85rem;">
+                    <span class="sample-badge">SAMPLE</span> 
+                    <span id="sampleAltPreview">"Organic cotton beanie with ribbed cuff – unisex winter hat, soft and warm"</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ad placeholder (visible) -->
+        <div class="ad-placeholder">
+            <span>📢 Sponsored</span> – <strong>EtsyRank</strong> · Keyword tool for Etsy sellers. 
+            <a href="#" style="color:#1e1e1e; text-decoration:underline;">Try free</a> (affiliate)
+        </div>
+
+        <!-- Affiliate / Resource section -->
+        <div class="affiliate-section">
+            <div>
+                <h3>🔗 Tools for Etsy & Shopify Sellers</h3>
+                <p>Bulk edit listings, CSV import, profit calculators & more.</p>
+            </div>
+            <div class="affiliate-links">
+                <a href="#">📊 EtsyHunt</a>
+                <a href="#">🛒 Shop CSV Editor</a>
+                <a href="#">📦 Amazon FBA Calc</a>
+            </div>
+        </div>
+
+        <!-- Footer tools / niche keywords -->
+        <div class="footer-tools">
+            <span>etsy image alt text</span> <span>·</span>
+            <span>etsy listing seo</span> <span>·</span>
+            <span>shopify csv bulk editor</span> <span>·</span>
+            <span>amazon fba profit calculator</span> <span>·</span>
+            <span>csv to shopify import</span> <span>·</span>
+            <span>csv/json tools</span>
+        </div>
+
+        <!-- Privacy note + metrics -->
+        <div class="privacy-note">
+            <p>🔒 Privacy: We do not collect or store your images or data. Anonymous events may be counted for product improvement. 
+            No credentials, no tracking, no scraping.</p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- DOM refs ----------
+            const imageUpload = document.getElementById('imageUpload');
+            const previewImage = document.getElementById('previewImage');
+            const placeholderText = document.getElementById('placeholderText');
+            const productName = document.getElementById('productName');
+            const productDesc = document.getElementById('productDesc');
+            const styleSelect = document.getElementById('styleSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const altOutput = document.getElementById('altOutput');
+            const copyBtn = document.getElementById('copyBtn');
+            const copyFeedback = document.getElementById('copyFeedback');
+            const sampleAltPreview = document.getElementById('sampleAltPreview');
+
+            // ---------- Image preview ----------
+            imageUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(ev) {
+                        previewImage.src = ev.target.result;
+                        previewImage.style.display = 'block';
+                        placeholderText.style.display = 'none';
+                        reportEvent('image_uploaded', { fileType: file.type, fileSize: file.size });
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    previewImage.src = '';
+                    previewImage.style.display = 'none';
+                    placeholderText.style.display = 'block';
+                }
+            });
+
+            // ---------- Generate alt text ----------
+            function generateAltText() {
+                const name = productName.value.trim();
+                const desc = productDesc.value.trim();
+                const style = styleSelect.value;
+
+                if (!name) {
+                    altOutput.textContent = '⚠️ Please enter a product name.';
+                    return;
+                }
+
+                let alt = '';
+                const keywords = desc ? desc.split(',').map(k => k.trim()).filter(k => k.length > 0) : [];
+                const baseName = name.charAt(0).toUpperCase() + name.slice(1);
+
+                switch (style) {
+                    case 'short':
+                        alt = `${baseName} – ${keywords.slice(0, 3).join(', ') || 'handmade item'}.`;
+                        break;
+                    case 'long':
+                        alt = `${baseName} featuring ${keywords.length > 0 ? keywords.join(', ') : 'quality materials'}. Perfect for gifting, everyday use, or special occasions. Durable and stylish.`;
+                        break;
+                    default: // descriptive
+                        alt = `${baseName} – ${keywords.length > 0 ? keywords.slice(0, 4).join(', ') : 'handcrafted'} product photo. ${keywords.includes('gift') ? 'Great gift idea.' : ''} ${keywords.includes('organic') ? 'Eco-friendly.' : ''}`.trim();
+                        if (alt.endsWith(',')) alt = alt.slice(0, -1);
+                        if (!alt.endsWith('.')) alt += '.';
+                        break;
+                }
+
+                // ensure clean
+                alt = alt.replace(/\s+/g, ' ').trim();
+                altOutput.textContent = alt;
+                sampleAltPreview.textContent = alt;
+
+                reportEvent('alt_text_generated', { style: style, nameLength: name.length });
+                copyFeedback.textContent = '';
+            }
+
+            generateBtn.addEventListener('click', generateAltText);
+
+            // ---------- Copy to clipboard ----------
+            copyBtn.addEventListener('click', function() {
+                const text = altOutput.textContent;
+                if (!text || text.startsWith('⚠️') || text.startsWith('Click')) {
+                    copyFeedback.textContent = 'Nothing to copy';
+                    return;
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        copyFeedback.textContent = '✅ Copied!';
+                        reportEvent('alt_text_copied', { length: text.length });
+                    }).catch(() => {
+                        fallbackCopy(text);
+                    });
+                } else {
+                    fallbackCopy(text);
+                }
+            });
+
+            function fallbackCopy(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    copyFeedback.textContent = '✅ Copied!';
+                    reportEvent('alt_text_copied_fallback', { length: text.length });
+                } catch (e) {
+                    copyFeedback.textContent = '❌ Copy failed';
+                }
+                document.body.removeChild(textarea);
+            }
+
+            // ---------- Auto-generate on load (sample) ----------
+            window.addEventListener('DOMContentLoaded', function() {
+                generateAltText();
+            });
+
+            // ---------- Metrics / reportEvent ----------
+            window.reportEvent = function(name, payload = {}) {
+                if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+                    try {
+                        const body = JSON.stringify({ event: name, payload: payload, timestamp: new Date().toISOString() });
+                        fetch(window.ORGANISM_METRICS_ENDPOINT, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: body,
+                            keepalive: true,
+                        }).catch(() => {});
+                    } catch (e) {
+                        // silently fail
+                    }
+                }
+            };
+
+            // Optional: expose endpoint config (not set by default)
+            // window.ORGANISM_METRICS_ENDPOINT = 'https://example.com/metrics';
+        })();
+    </script>
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
