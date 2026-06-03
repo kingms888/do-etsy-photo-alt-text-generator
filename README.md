@@ -1,0 +1,1 @@
+# do-etsy-photo-alt-text-generator
